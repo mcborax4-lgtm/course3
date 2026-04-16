@@ -6,20 +6,18 @@ class HHApi:
 
     def __init__(self):
         self.session = requests.Session()
-        self.session.headers.update({
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
-            "Accept": "application/json",
-            "Connection": "keep-alive"
-        })
+        self.session.headers.update(
+            {
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+                "Accept": "application/json",
+                "Connection": "keep-alive",
+            }
+        )
 
     def search_company(self, name):
         res = self.session.get(
             f"{self.BASE_URL}/employers",
-            params={
-                "text": name,
-                "area": 113,  # Россия
-                "per_page": 1
-            }
+            params={"text": name, "area": 113, "per_page": 1},  # Россия
         )
 
         data = res.json()
@@ -35,7 +33,7 @@ class HHApi:
     def get_vacancies(self, company_id):
         res = self.session.get(
             f"{self.BASE_URL}/vacancies",
-            params={"employer_id": company_id, "per_page": 20}
+            params={"employer_id": company_id, "per_page": 20},
         )
         return res.json().get("items", [])
 
@@ -49,5 +47,5 @@ class HHApi:
             "currency": salary.get("currency"),
             "url": v["alternate_url"],
             "requirement": v.get("snippet", {}).get("requirement"),
-            "responsibility": v.get("snippet", {}).get("responsibility")
+            "responsibility": v.get("snippet", {}).get("responsibility"),
         }

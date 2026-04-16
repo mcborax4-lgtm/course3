@@ -1,4 +1,5 @@
 import psycopg2
+
 from src.config import DB_CONFIG
 
 
@@ -11,16 +12,18 @@ class DBManager:
 
     def create_database(self):
         conn = psycopg2.connect(
-            host=DB_CONFIG['host'],
-            port=DB_CONFIG['port'],
-            user=DB_CONFIG['user'],
-            password=DB_CONFIG['password'],
-            database='postgres'
+            host=DB_CONFIG["host"],
+            port=DB_CONFIG["port"],
+            user=DB_CONFIG["user"],
+            password=DB_CONFIG["password"],
+            database="postgres",
         )
         conn.autocommit = True
         cur = conn.cursor()
 
-        cur.execute(f"SELECT 1 FROM pg_database WHERE datname = '{DB_CONFIG['database']}'")
+        cur.execute(
+            f"SELECT 1 FROM pg_database WHERE datname = '{DB_CONFIG['database']}'"
+        )
         if not cur.fetchone():
             cur.execute(f"CREATE DATABASE {DB_CONFIG['database']}")
 
@@ -57,39 +60,45 @@ class DBManager:
         self.conn.commit()
 
     def insert_company(self, data):
-        self.cur.execute("""
+        self.cur.execute(
+            """
             INSERT INTO companies (hh_id, name, description, url, vacancies_url)
             VALUES (%s, %s, %s, %s, %s)
             ON CONFLICT (hh_id) DO UPDATE SET name = EXCLUDED.name
             RETURNING company_id
-        """, (
-            data['hh_id'],
-            data['name'],
-            data['description'],
-            data['url'],
-            data['vacancies_url']
-        ))
+        """,
+            (
+                data["hh_id"],
+                data["name"],
+                data["description"],
+                data["url"],
+                data["vacancies_url"],
+            ),
+        )
 
         self.conn.commit()
         return self.cur.fetchone()[0]
 
     def insert_vacancy(self, data, company_id):
-        self.cur.execute("""
+        self.cur.execute(
+            """
             INSERT INTO vacancies (hh_id, name, salary_from, salary_to, currency, url,
                                    requirement, responsibility, company_id)
             VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
             ON CONFLICT (hh_id) DO NOTHING
-        """, (
-            data['hh_id'],
-            data['name'],
-            data['salary_from'],
-            data['salary_to'],
-            data['currency'],
-            data['url'],
-            data['requirement'],
-            data['responsibility'],
-            company_id
-        ))
+        """,
+            (
+                data["hh_id"],
+                data["name"],
+                data["salary_from"],
+                data["salary_to"],
+                data["currency"],
+                data["url"],
+                data["requirement"],
+                data["responsibility"],
+                company_id,
+            ),
+        )
 
         self.conn.commit()
 
@@ -123,21 +132,27 @@ class DBManager:
     def get_vacancies_with_higher_salary(self):
         avg = self.get_avg_salary()
 
-        self.cur.execute("""
+        self.cur.execute(
+            """
             SELECT c.name, v.name, v.salary_from, v.salary_to, v.currency, v.url
             FROM vacancies v
             JOIN companies c ON v.company_id = c.company_id
             WHERE COALESCE((salary_from + salary_to)/2, salary_from, salary_to) > %s
-        """, (avg,))
+        """,
+            (avg,),
+        )
         return self.cur.fetchall()
 
     def get_vacancies_with_keyword(self, keyword):
-        self.cur.execute("""
+        self.cur.execute(
+            """
             SELECT c.name, v.name, v.salary_from, v.salary_to, v.currency, v.url
             FROM vacancies v
             JOIN companies c ON v.company_id = c.company_id
             WHERE v.name ILIKE %s
-        """, (f"%{keyword}%",))
+        """,
+            (f"%{keyword}%",),
+        )
         return self.cur.fetchall()
 
     def close(self):

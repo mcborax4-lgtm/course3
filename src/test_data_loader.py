@@ -13,7 +13,7 @@ TEST_VACANCIES = {
             "currency": "RUR",
             "url": "https://example.com",
             "requirement": "Python",
-            "responsibility": "Backend"
+            "responsibility": "Backend",
         }
     ],
     2: [
@@ -25,7 +25,7 @@ TEST_VACANCIES = {
             "currency": "RUR",
             "url": "https://example.com",
             "requirement": "SQL",
-            "responsibility": "Analytics"
+            "responsibility": "Analytics",
         }
-    ]
+    ],
 }

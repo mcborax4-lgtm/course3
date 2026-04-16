@@ -5,8 +5,8 @@ def load_data(db):
     try:
         print("\nПробуем загрузить данные с API...")
 
-        from src.hh_api import HHApi
         from src.config import COMPANIES
+        from src.hh_api import HHApi
 
         api = HHApi()
 
@@ -20,13 +20,15 @@ def load_data(db):
 
             details = api.get_company_details(company["id"])
 
-            company_id = db.insert_company({
-                "hh_id": company["id"],
-                "name": details.get("name"),
-                "description": details.get("description"),
-                "url": details.get("url"),
-                "vacancies_url": details.get("vacancies_url")
-            })
+            company_id = db.insert_company(
+                {
+                    "hh_id": company["id"],
+                    "name": details.get("name"),
+                    "description": details.get("description"),
+                    "url": details.get("url"),
+                    "vacancies_url": details.get("vacancies_url"),
+                }
+            )
 
             vacancies = api.get_vacancies(company["id"])
 
@@ -43,8 +45,8 @@ def load_data(db):
         for company in TEST_COMPANIES:
             company_id = db.insert_company(company)
 
-            if company['hh_id'] in TEST_VACANCIES:
-                for vacancy in TEST_VACANCIES[company['hh_id']]:
+            if company["hh_id"] in TEST_VACANCIES:
+                for vacancy in TEST_VACANCIES[company["hh_id"]]:
                     db.insert_vacancy(vacancy, company_id)
 
         print("Тестовые данные загружены")

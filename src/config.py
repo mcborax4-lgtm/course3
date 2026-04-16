@@ -1,18 +1,26 @@
 import os
+
 from dotenv import load_dotenv
 
 load_dotenv()
 
 DB_CONFIG = {
-    'host': os.getenv('DB_HOST'),
-    'port': int(os.getenv('DB_PORT', 5432)),
-    'database': os.getenv('DB_NAME'),
-    'user': os.getenv('DB_USER'),
-    'password': os.getenv('DB_PASSWORD')
+    "host": os.getenv("DB_HOST"),
+    "port": int(os.getenv("DB_PORT", 5432)),
+    "database": os.getenv("DB_NAME"),
+    "user": os.getenv("DB_USER"),
+    "password": os.getenv("DB_PASSWORD"),
 }
 
 COMPANIES = [
-    'Яндекс', 'Сбербанк', 'Тинькофф', 'Ozon',
-    'Wildberries', 'VK', 'Ростелеком',
-    'Газпром', 'Альфа-Банк', 'МТС'
+    "Яндекс",
+    "Сбербанк",
+    "Тинькофф",
+    "Ozon",
+    "Wildberries",
+    "VK",
+    "Ростелеком",
+    "Газпром",
+    "Альфа-Банк",
+    "МТС",
 ]
